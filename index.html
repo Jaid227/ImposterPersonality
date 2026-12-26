@@ -5,36 +5,37 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
   <title>El Impostor | Juego en Grupo</title>
   <style>
-    /* Input para nuevo jugador */
-    .add-row {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 18px;
-      width: 100%;
+    :root {
+      --bg: #f5f3ef;
+      --surface: #ffffff;
+      --surface-alt: #ebe7e0;
+      --text: #1f1d1b;
+      --text-muted: #69645e;
+      --primary: #d94e3b;
+      --primary-hover: #bf3f2e;
+      --accent: #218c74;
+      --accent-hover: #1b735f;
+      --danger: #c0392b;
+      --border: #dcd6cc;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+      --radius: 22px;
     }
 
-    .add-row input {
-      flex: 1;
-      min-width: 0;
-      width: 100%;
-      padding: 13px 14px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--surface-alt);
-      color: var(--text);
-      font-size: 1rem;
-      outline: none;
+    [data-theme="dark"] {
+      --bg: #121214;
+      --surface: #1c1c20;
+      --surface-alt: #26262c;
+      --text: #f3f2ef;
+      --text-muted: #a29e97;
+      --primary: #ff624d;
+      --primary-hover: #ff4a32;
+      --accent: #2fb89c;
+      --accent-hover: #269c84;
+      --danger: #e74c3c;
+      --border: #32323a;
+      --shadow: 0 14px 38px rgba(0, 0, 0, 0.5);
     }
 
-    .add-row input:focus {
-      border-color: var(--primary);
-    }
-
-    .add-row .btn {
-      flex-shrink: 0;
-      padding: 13px 16px;
-      white-space: nowrap;
-    }
     * {
       box-sizing: border-box;
       margin: 0;
@@ -419,15 +420,18 @@
       justify-content: center;
     }
 
-    /* Input para nuevo jugador */
+    /* Input para nuevo jugador (ajustado para móvil) */
     .add-row {
       display: flex;
       gap: 8px;
       margin-bottom: 18px;
+      width: 100%;
     }
 
     .add-row input {
       flex: 1;
+      min-width: 0;
+      width: 100%;
       padding: 13px 14px;
       border-radius: 12px;
       border: 1px solid var(--border);
@@ -439,6 +443,12 @@
 
     .add-row input:focus {
       border-color: var(--primary);
+    }
+
+    .add-row .btn {
+      flex-shrink: 0;
+      padding: 13px 16px;
+      white-space: nowrap;
     }
 
     /* Nombres guardados */
@@ -752,33 +762,8 @@
       "Cine", "Aeropuerto", "Gimnasio", "Cafetería", "Boda",
       "Escuela", "Restaurante", "Parque", "Museo", "Biblioteca",
       "Helado", "Metro", "Fiesta", "Hotel", "Zoológico",
-      "Farmacia", "Estadio", "Piscina", "Campamento", "Mercado",
-      "Panadería", "Carnaval", "Avión", "Crucero", "Mudanza", "Graduación", "Navidad", "Día de muertos", "Cumpleaños",
-      "Entrevista", "Examen", "Cita", "Picnic", "Paracaidismo",
-      "Maratón", "Mudarse", "Subasta", "Desfile", "Conferencia",
-      "Reunión", "Vacaciones", "Bautizo", "Aniversario", "Quinceaños",
-      "Funeral", "Juicio", "Concurso", "Lotería", "Submarino",
-      "Safari", "Apocalipsis", "Terremoto", "Eclipse", "Pizza", "Sushi", "Hamburguesa", "Tamales", "Pozole",
-      "Chilaquiles", "Mole", "Quesadillas", "Pastel", "Palomitas",
-      "Café", "Pulque", "Tequila", "Limonada", "Chocolate",
-      "Donas", "Waffles", "Ramen", "Elote", "Churros",
-      "Sopa", "Ensalada", "Guacamole", "Ceviche", "Torta",
-      "Hot dog", "Alitas", "Papas fritas", "Celular", "Llaves", "Cartera", "Lentes", "Audífonos",
-      "Mochila", "Reloj", "Paraguas", "Espejo", "Almohada",
-      "Microondas", "Licuadora", "Televisión", "Control", "Cargador",
-      "Bicicleta", "Patineta", "Guitarra", "Cámara", "Libro",
-      "Tijeras", "Botella", "Toalla", "Perfume", "Cepillo",
-      "Zapatos", "Gorra", "Chamarra", "Sartén", "Fútbol", "Básquetbol", "Béisbol", "Tenis", "Voleibol",
-      "Natación", "Boxeo", "Lucha libre", "Atletismo", "Ciclismo",
-      "Golf", "Boliche", "Billar", "Dardos", "Ajedrez",
-      "Dominó", "Baraja", "Lotería", "Rompecabezas", "Karate",
-      "Yoga", "Pilates", "Escalada", "Surf", "Esquí",
-      "Patinaje", "Árbitro", "Trofeo", "Medalla", "Fútbol", "Básquetbol", "Béisbol", "Tenis", "Voleibol",
-      "Natación", "Boxeo", "Lucha libre", "Atletismo", "Ciclismo",
-      "Golf", "Boliche", "Billar", "Dardos", "Ajedrez",
-      "Dominó", "Baraja", "Lotería", "Rompecabezas", "Karate",
-      "Yoga", "Pilates", "Escalada", "Surf", "Esquí",
-      "Patinaje", "Árbitro", "Trofeo", "Medalla", "Oficina"
+      "Farmacia", "Estadio", "Piscina", "Camping", "Mercado",
+      "Panadería", "Carnaval", "Avión", "Crucero", "Oficina"
     ];
 
     // --- Estado y almacenamiento local ---
